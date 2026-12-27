@@ -1,8 +1,26 @@
-# FIGO Miomas - App Web (PWA) v2.0.1
+# FIGO Miomas App — v2.0.3 (GitHub Pages)
 
-Aplicación web responsiva para la clasificación FIGO de miomas uterinos y generación de reportes de ultrasonido en **Android, iOS, Windows y Mac**.
+Aplicación Web Progresiva (PWA) para la **clasificación ecográfica FIGO (0–8) de leiomiomas uterinos**, mapeo múltiple con cálculo automático de volumen, reporte clínico imprimible y envío rápido por WhatsApp.
 
-## Novedades v2.0.1
-- Corrección de sintaxis en `index.html` (`generateReport`) que impedía seleccionar los nodos FIGO en el esquema y agregar miomas en teléfonos.
-- Áreas táctiles más grandes en el diagrama SVG + **barra de botones rápidos (0–8 y 2-5)** ideal para celular.
-- Actualización automática de caché mediante `sw.js` y `version.json` (`v2.0.1`).
+## Archivos incluidos en este paquete
+
+- `index.html` — Aplicación completa autónoma (HTML + CSS + JS).
+- `manifest.json` — Configuración de instalación como app (Android, iOS, Windows, Mac).
+- `sw.js` — Service Worker para funcionamiento offline y gestión de caché (`figo-miomas-v2.0.3`).
+- `version.json` — Control de versión para detección automática de actualizaciones en GitHub Pages.
+- `icon.svg` — Ícono vectorial adaptativo de la aplicación.
+- `README.md` — Esta guía de despliegue y uso.
+
+## Cómo subir a GitHub Pages
+
+1. Descomprime `figo-miomas-app-github-v2.0.3.zip`.
+2. Sube los 6 archivos a la raíz de tu repositorio en GitHub (por ejemplo: `main` / `/root`).
+3. En **Settings → Pages**, selecciona la rama `main` y la carpeta `/ (root)` y guarda.
+4. Abre la URL de tu sitio (`https://<tu-usuario>.github.io/<tu-repo>/`).
+
+## Actualizaciones futuras
+
+Cuando actualices la app en GitHub:
+1. Cambia el valor de `"version"` en `version.json`.
+2. Cambia `APP_VERSION` en `index.html` y `CACHE_NAME` en `sw.js` al mismo número de versión.
+3. Los dispositivos mostrarán automáticamente el aviso de **Nueva versión disponible** con botón para actualizar.

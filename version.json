@@ -1,4 +1,6 @@
 {
-  "version": "2.0.1",
-  "notes": "Corrección de error de sintaxis que bloqueaba la selección táctil en el diagrama SVG y el botón de agregar mioma en teléfonos."
+  "version": "2.0.3",
+  "buildDate": "2026-12-27",
+  "appName": "FIGO Miomas App",
+  "notes": "Paquete completo PWA para GitHub Pages con clasificacion FIGO 0-8, mapeo multiple, calculo de volumen, reporte imprimible y deteccion automatica de actualizaciones."
 }

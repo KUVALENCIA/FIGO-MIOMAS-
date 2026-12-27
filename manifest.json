@@ -1,12 +1,12 @@
 {
-  "name": "FIGO Miomas - Reporte de Ultrasonido",
+  "name": "FIGO Miomas - Clasificacion y Reporte",
   "short_name": "FIGO Miomas",
-  "description": "Clasificación FIGO de miomas uterinos con cálculo automático de volumen uterino, logo personalizable y exportación a PDF/WhatsApp.",
+  "description": "Aplicacion web progresiva para clasificacion ecografica FIGO (0-8) de miomas uterinos, mapeo multiple y generacion de reportes.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f0fdfa",
-  "theme_color": "#0f766e",
-  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0ea5e9",
+  "orientation": "any",
   "icons": [
     {
       "src": "./icon.svg",

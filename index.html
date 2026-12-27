@@ -2,801 +2,523 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f766e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="FIGO Miomas" />
-  <title>FIGO Miomas - Reporte de Ultrasonido</title>
-  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIGO Miomas App — v2.0.3</title>
+  <meta name="theme-color" content="#0ea5e9" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-light: #14b8a6;
-      --primary-dark: #115e59;
-      --bg: #f0fdfa;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --accent: #e11d48;
-      --warning: #f59e0b;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-hover: #38bdf8;
+      --danger: #f43f5e;
+      --success: #10b981;
+      --border: rgba(148, 163, 184, 0.2);
       --radius: 14px;
-      --shadow: 0 4px 18px rgba(15, 118, 110, 0.08);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       padding: 16px;
-      -webkit-tap-highlight-color: transparent;
     }
-
     .container { max-width: 1100px; margin: 0 auto; }
-
-    #updateBanner {
+    .update-banner {
       display: none;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      padding: 12px 16px;
-      border-radius: 12px;
-      margin-bottom: 16px;
+      background: linear-gradient(90deg, #0284c7, #0ea5e9);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      font-size: 0.92rem;
     }
-
+    .update-banner.show { display: flex; }
     header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 16px;
     }
-
-    .brand-group { display: flex; align-items: center; gap: 14px; }
-    .brand-logo {
-      width: 54px; height: 54px; border-radius: 12px;
-      object-fit: contain; background: #fff; padding: 4px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img {
+      width: 56px; height: 56px; border-radius: 12px;
+      object-fit: contain; background: #0f172a; padding: 4px;
+      border: 1px solid var(--border);
     }
-    header h1 { font-size: 1.35rem; font-weight: 700; }
-    header p { font-size: 0.88rem; opacity: 0.92; }
-
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .version-badge {
-      background: rgba(255,255,255,0.2);
-      padding: 6px 12px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 600;
+    .brand h1 { font-size: 1.25rem; color: #fff; }
+    .brand p { font-size: 0.88rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.15);
+      color: var(--primary-hover);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
-
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
-
     .card {
-      background: var(--card); border-radius: var(--radius);
-      padding: 18px; box-shadow: var(--shadow);
-      border: 1px solid #e2e8f0; margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
     }
     .card h2 {
-      font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 12px;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 8px;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-
-    .diagram-wrap {
-      background: #f8fafc; border: 1px dashed var(--border);
-      border-radius: 12px; padding: 10px; text-align: center;
-    }
-    svg.figo-svg { width: 100%; max-width: 440px; height: auto; touch-action: manipulation; }
-    .fibroid-node { cursor: pointer; }
-    .fibroid-node circle, .fibroid-node rect { transition: fill 0.15s ease, stroke 0.15s ease; }
-    .fibroid-node:hover circle { stroke: var(--primary-dark); stroke-width: 3; }
-    .fibroid-node.active circle { fill: var(--accent) !important; stroke: #fff; stroke-width: 3; }
-    .fibroid-node.active rect { fill: var(--accent) !important; stroke: #fff; stroke-width: 3; }
-    .fibroid-node.active text { fill: #fff !important; font-weight: 700; }
-
-    /* Botones rápidos táctiles debajo del esquema (ideal para teléfono) */
-    .quick-figo {
-      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
-      margin-top: 10px;
-    }
-    .quick-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .quick-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .figo-info {
-      margin-top: 12px; padding: 12px;
-      background: #ecfeff; border-left: 4px solid var(--primary);
-      border-radius: 8px; font-size: 0.9rem;
-    }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    @media (max-width: 480px) { .form-row, .form-row-3 { grid-template-columns: 1fr; } }
-
-    label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.92rem; background: #fff; color: var(--text);
+      width: 100%;
+      padding: 9px 11px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.92rem;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
-    }
-
-    .logo-upload-box {
-      display: flex; align-items: center; gap: 10px;
-      background: #f8fafc; padding: 8px 12px;
-      border-radius: 8px; border: 1px solid var(--border);
-    }
-    .logo-upload-box input[type="file"] { display: none; }
-
-    .vol-pill {
-      display: inline-block; margin-top: 6px;
-      background: #ccfbf1; color: #0f766e;
-      padding: 4px 10px; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 700;
-    }
-
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
     .btn {
-      border: none; padding: 10px 14px; border-radius: 8px;
-      font-size: 0.9rem; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 6px; transition: opacity 0.15s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s ease;
     }
-    .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-light { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
-    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 5px 10px; font-size: 0.8rem; }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-
-    .fibroid-item {
-      border: 1px solid #e2e8f0; border-radius: 10px;
-      padding: 12px; margin-bottom: 10px; background: #f8fafc;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .figo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 520px) { .figo-grid { grid-template-columns: repeat(3, 1fr); } }
+    .figo-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
     }
-    .fibroid-badge {
-      display: inline-block; background: var(--primary); color: #fff;
-      font-weight: 700; font-size: 0.78rem; padding: 2px 8px;
-      border-radius: 6px; margin-right: 6px;
+    .figo-btn.active {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: var(--primary);
+      color: #38bdf8;
     }
-
-    textarea#reportOutput {
-      min-height: 185px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem; background: #f8fafc; resize: vertical;
+    .figo-desc {
+      background: #0f172a;
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
     }
-
-    #printSheet { display: none; }
-
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     @media print {
-      body { background: #fff; padding: 0; color: #000; }
-      header, .no-print, #updateBanner, .toast { display: none !important; }
-      #printSheet { display: block; padding: 12px 18px; font-family: "Segoe UI", Arial, sans-serif; }
-      .print-header {
-        display: flex; align-items: center; gap: 16px;
-        border-bottom: 2px solid #0f766e; padding-bottom: 12px; margin-bottom: 16px;
-      }
-      .print-logo { width: 70px; height: 70px; object-fit: contain; }
-      .print-clinic h2 { margin: 0; color: #0f766e; font-size: 16pt; }
-      .print-clinic p { margin: 2px 0; font-size: 10pt; color: #334155; }
-      .print-meta {
-        background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
-        padding: 10px 14px; margin-bottom: 16px; font-size: 10.5pt;
-        display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      }
-      .print-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 10pt; }
-      .print-table th, .print-table td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
-      .print-table th { background: #f0fdfa; color: #0f766e; }
-      .print-footer { margin-top: 40px; text-align: center; font-size: 9.5pt; color: #475569; }
-      .sig-line { width: 240px; border-top: 1px solid #000; margin: 0 auto 6px auto; }
+      body { background: #fff; color: #000; padding: 0; }
+      .no-print { display: none !important; }
+      .card, header { background: #fff; border: 1px solid #cbd5e1; color: #000; }
+      .brand h1, .card h2 { color: #0f172a; }
+      .brand p, th, label { color: #475569; }
+      .figo-desc { background: #f8fafc; color: #0f172a; }
+      table th, table td { border-color: #cbd5e1; color: #000; }
     }
-
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 0.85rem; opacity: 0; pointer-events: none;
-      transition: opacity 0.25s ease; z-index: 999;
-    }
-    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div id="updateBanner">
-      <div><strong>¡Nueva versión disponible!</strong> (<span id="newVersionText"></span>) — Actualiza para obtener las últimas mejoras.</div>
-      <button type="button" class="btn btn-primary" onclick="applyUpdate()">Actualizar ahora</button>
+    <div id="updateBanner" class="update-banner no-print">
+      <span id="updateText">Hay una nueva versión disponible.</span>
+      <button class="btn btn-outline" style="background:#fff;color:#0284c7;border:none;" onclick="location.reload(true)">Actualizar ahora</button>
     </div>
 
-    <header class="no-print">
-      <div class="brand-group">
-        <img id="headerLogo" src="./icon.svg" alt="Logo" class="brand-logo" />
+    <header>
+      <div class="brand">
+        <img id="clinicLogo" src="./icon.svg" alt="Logo" />
         <div>
-          <h1 id="headerTitle">FIGO Miomas - Ultrasonido</h1>
-          <p id="headerSubtitle">Clasificación interactiva y reporte ginecológico</p>
+          <h1 id="displayClinic">FIGO Miomas App</h1>
+          <p id="displayDoctor">Clasificación Ecográfica de Leiomiomas Uterinos (FIGO 0–8)</p>
         </div>
       </div>
-      <div class="header-actions">
-        <span class="version-badge" id="versionLabel">v2.0.1</span>
-        <button type="button" class="btn btn-light" onclick="checkRemoteVersion(true)">↻ Buscar actualización</button>
-        <button type="button" class="btn btn-light" id="installBtn" style="display:none;" onclick="installPWA()">⬇ Instalar App</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge">v2.0.3</span>
+        <button id="installBtn" class="btn btn-primary no-print" style="display:none;">Instalar App</button>
+        <button class="btn btn-outline no-print" onclick="toggleSettings()">Configurar Clínica</button>
       </div>
     </header>
 
-    <div class="card no-print">
-      <h2>1. Datos de tu clínica, logo y paciente (se guardan en este dispositivo)</h2>
+    <div id="settingsCard" class="card no-print" style="display:none;">
+      <h2>Personalización del Encabezado (Guardado Local)</h2>
       <div class="form-row">
         <div>
-          <label for="clinicName">Nombre del Médico / Clínica</label>
-          <input type="text" id="clinicName" placeholder="Ej. Dr. Jorge Ku - Ultrasonido" oninput="saveProfile()" />
+          <label>Nombre de la Clínica / Consultorio</label>
+          <input type="text" id="cfgClinic" placeholder="Ej. Unidad de Ultrasonido Ginecológico" />
         </div>
         <div>
-          <label for="clinicSubtitle">Especialidad / Subtítulo / Dirección</label>
-          <input type="text" id="clinicSubtitle" placeholder="Ej. Ginecología y Obstetricia • Tel. ..." oninput="saveProfile()" />
+          <label>Médico / Subtítulo</label>
+          <input type="text" id="cfgDoctor" placeholder="Ej. Dr. Nombre Apellido" />
+        </div>
+        <div>
+          <label>Logo (opcional)</label>
+          <input type="file" id="cfgLogoFile" accept="image/*" />
         </div>
       </div>
+      <button class="btn btn-primary" onclick="saveSettings()">Guardar configuración</button>
+    </div>
+
+    <div class="card">
+      <h2>Datos de la Paciente y Estudio</h2>
       <div class="form-row">
         <div>
-          <label>Logo personalizado (PNG/JPG)</label>
-          <div class="logo-upload-box">
-            <label for="logoInput" class="btn btn-outline" style="margin:0;cursor:pointer;">📁 Subir logo</label>
-            <input type="file" id="logoInput" accept="image/*" onchange="handleLogoUpload(event)" />
-            <button type="button" class="btn btn-danger" onclick="resetLogo()">Restaurar</button>
-          </div>
+          <label>Nombre de la paciente</label>
+          <input type="text" id="patName" placeholder="Nombre completo" />
         </div>
         <div>
-          <label for="patientName">Nombre de la paciente</label>
-          <input type="text" id="patientName" placeholder="Nombre completo" oninput="generateReport()" />
-        </div>
-      </div>
-      <div class="form-row">
-        <div>
-          <label for="studyDate">Fecha del estudio</label>
-          <input type="date" id="studyDate" oninput="generateReport()" />
+          <label>Edad (años)</label>
+          <input type="number" id="patAge" placeholder="Ej. 38" />
         </div>
         <div>
-          <label>Medidas del útero (mm) — Cálculo automático de volumen</label>
-          <div class="form-row-3" style="margin-bottom:0;">
-            <input type="number" id="utL" step="0.1" placeholder="Long." oninput="calcUterusVolume()" />
-            <input type="number" id="utAP" step="0.1" placeholder="AP" oninput="calcUterusVolume()" />
-            <input type="number" id="utT" step="0.1" placeholder="Transv." oninput="calcUterusVolume()" />
-          </div>
-          <span id="uterusVolDisplay" class="vol-pill" style="display:none;"></span>
+          <label>Fecha del estudio</label>
+          <input type="date" id="studyDate" />
+        </div>
+        <div>
+          <label>Dimensiones uterinas (cm)</label>
+          <input type="text" id="uterusSize" placeholder="Ej. 9.2 x 5.4 x 4.8" />
         </div>
       </div>
     </div>
 
-    <div class="grid no-print">
-      <div class="card">
-        <h2>2. Selecciona el tipo FIGO en el esquema</h2>
-        <div class="diagram-wrap">
-          <svg class="figo-svg" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
-            <path d="M120,60 C120,25 300,25 300,60 C315,105 270,165 245,195 L245,235 L175,235 L175,195 C150,165 105,105 120,60 Z"
-                  fill="#fecdd3" stroke="#be123c" stroke-width="2.5" />
-            <path d="M165,80 Q210,72 255,80 Q235,125 220,165 L200,165 Q185,125 165,80 Z"
-                  fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
-            <text x="210" y="118" text-anchor="middle" font-size="11" fill="#9f1239" font-weight="600">Cavidad</text>
-            <text x="210" y="248" text-anchor="middle" font-size="11" fill="#475569">Cérvix</text>
+    <div class="grid">
+      <div class="card no-print">
+        <h2>Selector FIGO (0–8)</h2>
+        <div class="figo-grid" id="figoButtons"></div>
+        <div class="figo-desc" id="figoDesc">Selecciona un tipo FIGO para ver su definición anatómica.</div>
 
-            <g class="fibroid-node" data-figo="0" role="button" tabindex="0">
-              <circle cx="210" cy="95" r="16" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
-              <text x="210" y="100" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700" pointer-events="none">0</text>
-            </g>
-            <g class="fibroid-node" data-figo="1" role="button" tabindex="0">
-              <circle cx="176" cy="110" r="16" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
-              <text x="176" y="115" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700" pointer-events="none">1</text>
-            </g>
-            <g class="fibroid-node" data-figo="2" role="button" tabindex="0">
-              <circle cx="158" cy="142" r="16" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
-              <text x="158" y="147" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700" pointer-events="none">2</text>
-            </g>
-            <g class="fibroid-node" data-figo="3" role="button" tabindex="0">
-              <circle cx="250" cy="122" r="16" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
-              <text x="250" y="127" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700" pointer-events="none">3</text>
-            </g>
-            <g class="fibroid-node" data-figo="4" role="button" tabindex="0">
-              <circle cx="210" cy="52" r="16" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
-              <text x="210" y="57" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700" pointer-events="none">4</text>
-            </g>
-            <g class="fibroid-node" data-figo="5" role="button" tabindex="0">
-              <circle cx="288" cy="95" r="16" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
-              <text x="288" y="100" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700" pointer-events="none">5</text>
-            </g>
-            <g class="fibroid-node" data-figo="6" role="button" tabindex="0">
-              <circle cx="116" cy="92" r="16" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
-              <text x="116" y="97" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700" pointer-events="none">6</text>
-            </g>
-            <g class="fibroid-node" data-figo="7" role="button" tabindex="0">
-              <line x1="122" y1="62" x2="78" y2="54" stroke="#be123c" stroke-width="3" pointer-events="none" />
-              <circle cx="68" cy="52" r="17" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
-              <text x="68" y="57" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700" pointer-events="none">7</text>
-            </g>
-            <g class="fibroid-node" data-figo="8" role="button" tabindex="0">
-              <circle cx="222" cy="212" r="16" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
-              <text x="222" y="217" text-anchor="middle" font-size="13" fill="#0f766e" font-weight="700" pointer-events="none">8</text>
-            </g>
-            <g class="fibroid-node" data-figo="2-5" role="button" tabindex="0">
-              <rect x="305" y="150" width="96" height="32" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-              <text x="353" y="170" text-anchor="middle" font-size="11.5" fill="#92400e" font-weight="700" pointer-events="none">Híbrido (2-5)</text>
-            </g>
-          </svg>
+        <div class="form-row">
+          <div>
+            <label>Localización</label>
+            <select id="myoLoc">
+              <option>Pared anterior</option>
+              <option>Pared posterior</option>
+              <option>Fúndico</option>
+              <option>Lateral derecho</option>
+              <option>Lateral izquierdo</option>
+              <option>Istmo / Cérvix</option>
+              <option>Intraligamentario</option>
+            </select>
+          </div>
+          <div>
+            <label>Vascularidad (Doppler)</label>
+            <select id="myoVasc">
+              <option>Periférica leve</option>
+              <option>Periférica moderada</option>
+              <option>Periférica marcada</option>
+              <option>Central / Mixta</option>
+              <option>Avascular</option>
+            </select>
+          </div>
         </div>
-
-        <div class="quick-figo" id="quickFigoBar">
-          <button type="button" class="quick-btn" data-figo="0">0</button>
-          <button type="button" class="quick-btn" data-figo="1">1</button>
-          <button type="button" class="quick-btn" data-figo="2">2</button>
-          <button type="button" class="quick-btn" data-figo="3">3</button>
-          <button type="button" class="quick-btn" data-figo="4">4</button>
-          <button type="button" class="quick-btn" data-figo="5">5</button>
-          <button type="button" class="quick-btn" data-figo="6">6</button>
-          <button type="button" class="quick-btn" data-figo="7">7</button>
-          <button type="button" class="quick-btn" data-figo="8">8</button>
-          <button type="button" class="quick-btn" data-figo="2-5">2-5</button>
+        <div class="form-row">
+          <div>
+            <label>D1 (mm)</label>
+            <input type="number" id="d1" placeholder="Ej. 32" />
+          </div>
+          <div>
+            <label>D2 (mm)</label>
+            <input type="number" id="d2" placeholder="Ej. 28" />
+          </div>
+          <div>
+            <label>D3 (mm)</label>
+            <input type="number" id="d3" placeholder="Ej. 25" />
+          </div>
         </div>
-
-        <div class="figo-info" id="figoDescription"></div>
+        <div style="margin-bottom:10px;">
+          <label>Observaciones del mioma</label>
+          <input type="text" id="myoNote" placeholder="Ej. Degeneración hialina / quística, calcificaciones..." />
+        </div>
+        <button class="btn btn-primary" onclick="addFibroid()" style="width:100%;">+ Agregar mioma al mapa</button>
       </div>
 
       <div class="card">
-        <h2>3. Agregar mioma al reporte</h2>
-        <div class="form-row">
-          <div>
-            <label for="figoType">Tipo FIGO</label>
-            <select id="figoType" onchange="selectFigo(this.value)">
-              <option value="0">FIGO 0 - Intracavitario pediculado</option>
-              <option value="1">FIGO 1 - Submucoso (&lt;50% intramural)</option>
-              <option value="2">FIGO 2 - Submucoso (≥50% intramural)</option>
-              <option value="3">FIGO 3 - Contacta endometrio, 100% intramural</option>
-              <option value="4" selected>FIGO 4 - Intramural</option>
-              <option value="5">FIGO 5 - Subseroso (≥50% intramural)</option>
-              <option value="6">FIGO 6 - Subseroso (&lt;50% intramural)</option>
-              <option value="7">FIGO 7 - Subseroso pediculado</option>
-              <option value="8">FIGO 8 - Otro (cervical / parasitario / lig. ancho)</option>
-              <option value="2-5">FIGO 2-5 - Híbrido (submucoso-subseroso)</option>
-            </select>
-          </div>
-          <div>
-            <label for="location">Localización / Pared</label>
-            <select id="location">
-              <option value="Pared anterior">Pared anterior</option>
-              <option value="Pared posterior">Pared posterior</option>
-              <option value="Fúndica">Fúndica</option>
-              <option value="Lateral derecha">Lateral derecha</option>
-              <option value="Lateral izquierda">Lateral izquierda</option>
-              <option value="Ístmica">Ístmica</option>
-              <option value="Cervical">Cervical</option>
-              <option value="Ligamento ancho">Ligamento ancho</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row-3">
-          <div>
-            <label for="dimL">Long. (mm)</label>
-            <input type="number" id="dimL" step="0.1" placeholder="Ej. 32" />
-          </div>
-          <div>
-            <label for="dimAP">AP (mm)</label>
-            <input type="number" id="dimAP" step="0.1" placeholder="Ej. 28" />
-          </div>
-          <div>
-            <label for="dimT">Transv. (mm)</label>
-            <input type="number" id="dimT" step="0.1" placeholder="Ej. 25" />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div>
-            <label for="echotexture">Ecoestructura / Degeneración</label>
-            <select id="echotexture">
-              <option value="Hipoecogénico, homogéneo">Hipoecogénico, homogéneo</option>
-              <option value="Heterogéneo">Heterogéneo</option>
-              <option value="Con calcificaciones">Con calcificaciones</option>
-              <option value="Degeneración quística/hialina">Degeneración quística/hialina</option>
-            </select>
-          </div>
-          <div>
-            <label for="doppler">Vascularidad Doppler</label>
-            <select id="doppler">
-              <option value="Periférica (en anillo)">Periférica (en anillo)</option>
-              <option value="Escasa">Escasa</option>
-              <option value="Central y periférica">Central y periférica</option>
-              <option value="Sin flujo evidente">Sin flujo evidente</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary" style="width:100%;" onclick="addFibroid()">+ Agregar mioma al reporte</button>
-        </div>
+        <h2>Esquema Anatómico FIGO</h2>
+        <svg viewBox="0 0 360 280" style="width:100%;max-height:260px;background:#0f172a;border-radius:10px;border:1px solid var(--border);">
+          <path d="M95 70 C95 30, 265 30, 265 70 C265 135, 215 175, 208 235 L152 235 C145 175, 95 135, 95 70 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+          <path d="M135 82 L225 82 L180 175 Z" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="180" cy="112" r="10" fill="#f43f5e" opacity="0.85"/><text x="180" y="116" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">0</text>
+          <circle cx="152" cy="96" r="10" fill="#fb7185" opacity="0.85"/><text x="152" y="100" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+          <circle cx="212" cy="96" r="10" fill="#f97316" opacity="0.85"/><text x="212" y="100" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+          <circle cx="140" cy="135" r="10" fill="#eab308" opacity="0.85"/><text x="140" y="139" font-size="10" fill="#000" text-anchor="middle" font-weight="bold">3</text>
+          <circle cx="230" cy="128" r="10" fill="#22c55e" opacity="0.85"/><text x="230" y="132" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+          <circle cx="118" cy="122" r="10" fill="#06b6d4" opacity="0.85"/><text x="118" y="126" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+          <circle cx="248" cy="108" r="10" fill="#3b82f6" opacity="0.85"/><text x="248" y="112" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">6</text>
+          <circle cx="268" cy="65" r="10" fill="#a855f7" opacity="0.85"/><text x="268" y="69" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">7</text>
+          <circle cx="180" cy="215" r="10" fill="#64748b" opacity="0.9"/><text x="180" y="219" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">8</text>
+        </svg>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:8px;">
+          Clasificación PALM-COEIN (FIGO 2011 / 2018): 0–2 submucosos, 3–4 intramurales, 5–7 subserosos, 2–5 híbridos, 8 otros (cervical, parasitario, ligamento ancho).
+        </p>
       </div>
     </div>
 
-    <div class="card no-print">
+    <div class="card">
       <h2>
-        4. Miomas registrados (<span id="fibroidCount">0</span>)
-        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="clearAllFibroids()">Limpiar lista</button>
+        <span>Mapeo de Miomas Registrados (<span id="fibroidCount">0</span>)</span>
       </h2>
-      <div id="fibroidList"></div>
-    </div>
-
-    <div class="card no-print">
-      <h2>5. Reporte listo para copiar o compartir</h2>
-      <textarea id="reportOutput" readonly></textarea>
-      <div class="actions">
-        <button type="button" class="btn btn-primary" onclick="copyReport()">📋 Copiar texto</button>
-        <button type="button" class="btn btn-success" onclick="shareWhatsApp()">💬 Enviar por WhatsApp</button>
-        <button type="button" class="btn btn-outline" onclick="printLetterhead()">🖨️ Imprimir / Guardar PDF (Hoja membretada)</button>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>FIGO</th>
+              <th>Localización</th>
+              <th>Medidas (mm)</th>
+              <th>Volumen (cm³)</th>
+              <th>Vascularidad</th>
+              <th>Notas</th>
+              <th class="no-print">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="fibroidTableBody">
+            <tr><td colspan="8" style="color:var(--muted);text-align:center;">Sin miomas registrados todavía.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;">
+        <label>Conclusión / Impresión diagnóstica</label>
+        <textarea id="conclusion" rows="3" placeholder="Ej. Útero miomatoso. Se sugiere correlación clínica y seguimiento."></textarea>
+      </div>
+      <div class="actions no-print">
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+        <button class="btn btn-success" onclick="shareWhatsApp()">Compartir por WhatsApp</button>
+        <button class="btn btn-outline" onclick="clearAll()">Limpiar estudio</button>
       </div>
     </div>
   </div>
-
-  <div id="printSheet">
-    <div class="print-header">
-      <img id="printLogo" src="./icon.svg" alt="Logo" class="print-logo" />
-      <div class="print-clinic">
-        <h2 id="printClinicName">REPORTE DE ULTRASONIDO GINECOLÓGICO</h2>
-        <p id="printClinicSubtitle">Clasificación FIGO de Miomas Uterinos</p>
-      </div>
-    </div>
-    <div class="print-meta" id="printMeta"></div>
-    <div id="printBody"></div>
-    <div class="print-footer">
-      <div class="sig-line"></div>
-      <div id="printSignature">Firma del Médico</div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">¡Listo!</div>
 
   <script>
-    const APP_VERSION = "2.0.1";
+    const APP_VERSION = '2.0.3';
+    const FIGO_TYPES = [
+      { code: '0', desc: 'Tipo 0 (Submucoso): Pediculado completamente intracavitario.' },
+      { code: '1', desc: 'Tipo 1 (Submucoso): < 50% intramural.' },
+      { code: '2', desc: 'Tipo 2 (Submucoso): ≥ 50% intramural.' },
+      { code: '2-5', desc: 'Tipo 2-5 (Híbrido): Contacta endometrio y serosa (submucoso y subseroso).' },
+      { code: '3', desc: 'Tipo 3 (Intramural): 100% intramural, contacta endometrio.' },
+      { code: '4', desc: 'Tipo 4 (Intramural): 100% intramural sin contacto endometrial ni seroso.' },
+      { code: '5', desc: 'Tipo 5 (Subseroso): ≥ 50% intramural.' },
+      { code: '6', desc: 'Tipo 6 (Subseroso): < 50% intramural.' },
+      { code: '7', desc: 'Tipo 7 (Subseroso): Pediculado.' },
+      { code: '8', desc: 'Tipo 8 (Otro): Cervical, parasitario, intraligamentario, etc.' }
+    ];
 
-    const FIGO_INFO = {
-      "0": "FIGO 0: Mioma submucoso pediculado completamente dentro de la cavidad endometrial.",
-      "1": "FIGO 1: Submucoso con <50% de componente intramural.",
-      "2": "FIGO 2: Submucoso con ≥50% de componente intramural.",
-      "3": "FIGO 3: Contacta el endometrio, pero es 100% intramural.",
-      "4": "FIGO 4: Intramural (sin contacto endometrial ni seroso).",
-      "5": "FIGO 5: Subseroso con ≥50% de componente intramural.",
-      "6": "FIGO 6: Subseroso con <50% de componente intramural.",
-      "7": "FIGO 7: Subseroso pediculado.",
-      "8": "FIGO 8: Otros (cervical, ligamento ancho, parasitario, etc.).",
-      "2-5": "FIGO 2-5 (Híbrido): Contacta tanto el endometrio como la serosa."
-    };
-
+    let selectedFigo = '4';
     let fibroids = [];
-    try {
-      fibroids = JSON.parse(localStorage.getItem("figo_fibroids") || "[]");
-    } catch (e) {
-      fibroids = [];
-    }
-    let uterusVolumeText = "";
-    let deferredPrompt = null;
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-        checkRemoteVersion(false);
+    document.getElementById('studyDate').valueAsDate = new Date();
+
+    function renderFigoButtons() {
+      const wrap = document.getElementById('figoButtons');
+      wrap.innerHTML = '';
+      FIGO_TYPES.forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'figo-btn' + (item.code === selectedFigo ? ' active' : '');
+        b.textContent = item.code;
+        b.onclick = () => {
+          selectedFigo = item.code;
+          document.getElementById('figoDesc').textContent = item.desc;
+          renderFigoButtons();
+        };
+        wrap.appendChild(b);
       });
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById("installBtn").style.display = "inline-flex";
-    });
-
-    function installPWA() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(() => {
-        deferredPrompt = null;
-        document.getElementById("installBtn").style.display = "none";
-      });
-    }
-
-    function checkRemoteVersion(manual) {
-      fetch("./version.json?t=" + Date.now(), { cache: "no-store" })
-        .then(r => r.json())
-        .then(data => {
-          if (data && data.version && data.version !== APP_VERSION) {
-            document.getElementById("newVersionText").textContent = "v" + data.version;
-            document.getElementById("updateBanner").style.display = "flex";
-          } else if (manual) {
-            showToast("Ya tienes la última versión (v" + APP_VERSION + ")");
-          }
-        })
-        .catch(() => {
-          if (manual) showToast("Modo local o sin conexión (v" + APP_VERSION + ")");
-        });
-    }
-
-    function applyUpdate() {
-      if ("caches" in window) {
-        caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).then(() => {
-          location.reload();
-        });
-      } else {
-        location.reload();
-      }
-    }
-
-    function loadProfile() {
-      const name = localStorage.getItem("figo_clinic_name") || "";
-      const sub = localStorage.getItem("figo_clinic_sub") || "";
-      const logo = localStorage.getItem("figo_clinic_logo") || "./icon.svg";
-      document.getElementById("clinicName").value = name;
-      document.getElementById("clinicSubtitle").value = sub;
-      document.getElementById("headerLogo").src = logo;
-      document.getElementById("printLogo").src = logo;
-      if (name) document.getElementById("headerTitle").textContent = name;
-      if (sub) document.getElementById("headerSubtitle").textContent = sub;
-    }
-
-    function saveProfile() {
-      const name = document.getElementById("clinicName").value;
-      const sub = document.getElementById("clinicSubtitle").value;
-      localStorage.setItem("figo_clinic_name", name);
-      localStorage.setItem("figo_clinic_sub", sub);
-      document.getElementById("headerTitle").textContent = name || "FIGO Miomas - Ultrasonido";
-      document.getElementById("headerSubtitle").textContent = sub || "Clasificación interactiva y reporte ginecológico";
-      generateReport();
-    }
-
-    function handleLogoUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const dataUrl = e.target.result;
-        localStorage.setItem("figo_clinic_logo", dataUrl);
-        document.getElementById("headerLogo").src = dataUrl;
-        document.getElementById("printLogo").src = dataUrl;
-        showToast("Logo personalizado guardado");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function resetLogo() {
-      localStorage.removeItem("figo_clinic_logo");
-      document.getElementById("headerLogo").src = "./icon.svg";
-      document.getElementById("printLogo").src = "./icon.svg";
-      showToast("Logo restaurado");
-    }
-
-    function calcUterusVolume() {
-      const l = parseFloat(document.getElementById("utL").value) || 0;
-      const ap = parseFloat(document.getElementById("utAP").value) || 0;
-      const t = parseFloat(document.getElementById("utT").value) || 0;
-      const badge = document.getElementById("uterusVolDisplay");
-      if (l && ap && t) {
-        const vol = ((l * ap * t * 0.523) / 1000).toFixed(1);
-        uterusVolumeText = l + " x " + ap + " x " + t + " mm (Volumen uterino: " + vol + " cm³)";
-        badge.textContent = "Volumen uterino estimado: " + vol + " cm³";
-        badge.style.display = "inline-block";
-      } else {
-        uterusVolumeText = "";
-        badge.style.display = "none";
-      }
-      generateReport();
-    }
-
-    function selectFigo(code) {
-      document.getElementById("figoType").value = code;
-      document.querySelectorAll(".fibroid-node").forEach(function(n) {
-        n.classList.toggle("active", n.getAttribute("data-figo") === code);
-      });
-      document.querySelectorAll(".quick-btn").forEach(function(b) {
-        b.classList.toggle("active", b.getAttribute("data-figo") === code);
-      });
-      document.getElementById("figoDescription").innerHTML = "<strong>" + (FIGO_INFO[code] || "") + "</strong>";
+      const current = FIGO_TYPES.find(f => f.code === selectedFigo);
+      if (current) document.getElementById('figoDesc').textContent = current.desc;
     }
 
     function addFibroid() {
-      const figo = document.getElementById("figoType").value;
-      const location = document.getElementById("location").value;
-      const dimL = parseFloat(document.getElementById("dimL").value) || 0;
-      const dimAP = parseFloat(document.getElementById("dimAP").value) || 0;
-      const dimT = parseFloat(document.getElementById("dimT").value) || 0;
-      const echotexture = document.getElementById("echotexture").value;
-      const doppler = document.getElementById("doppler").value;
-
-      const vol = (dimL && dimAP && dimT) ? ((dimL * dimAP * dimT * 0.523) / 1000).toFixed(1) : null;
-      fibroids.push({ id: Date.now(), figo: figo, location: location, dimL: dimL, dimAP: dimAP, dimT: dimT, vol: vol, echotexture: echotexture, doppler: doppler });
-      localStorage.setItem("figo_fibroids", JSON.stringify(fibroids));
-
-      document.getElementById("dimL").value = "";
-      document.getElementById("dimAP").value = "";
-      document.getElementById("dimT").value = "";
-
-      renderList();
-      generateReport();
-      showToast("Mioma FIGO " + figo + " agregado");
+      const d1 = parseFloat(document.getElementById('d1').value) || 0;
+      const d2 = parseFloat(document.getElementById('d2').value) || 0;
+      const d3 = parseFloat(document.getElementById('d3').value) || 0;
+      const vol = (d1 && d2 && d3) ? ((d1 * d2 * d3 * 0.523) / 1000).toFixed(2) : '—';
+      fibroids.push({
+        figo: selectedFigo,
+        loc: document.getElementById('myoLoc').value,
+        vasc: document.getElementById('myoVasc').value,
+        measures: (d1 || d2 || d3) ? `${d1}×${d2}×${d3}` : 'No esp.',
+        vol,
+        note: document.getElementById('myoNote').value.trim() || '—'
+      });
+      document.getElementById('d1').value = '';
+      document.getElementById('d2').value = '';
+      document.getElementById('d3').value = '';
+      document.getElementById('myoNote').value = '';
+      renderTable();
     }
 
-    function removeFibroid(id) {
-      fibroids = fibroids.filter(function(f) { return f.id !== id; });
-      localStorage.setItem("figo_fibroids", JSON.stringify(fibroids));
-      renderList();
-      generateReport();
+    function removeFibroid(idx) {
+      fibroids.splice(idx, 1);
+      renderTable();
     }
 
-    function clearAllFibroids() {
-      if (!fibroids.length) return;
-      fibroids = [];
-      localStorage.setItem("figo_fibroids", "[]");
-      renderList();
-      generateReport();
-      showToast("Lista limpiada");
-    }
-
-    function renderList() {
-      const list = document.getElementById("fibroidList");
-      document.getElementById("fibroidCount").textContent = fibroids.length;
+    function renderTable() {
+      const tbody = document.getElementById('fibroidTableBody');
+      document.getElementById('fibroidCount').textContent = fibroids.length;
       if (!fibroids.length) {
-        list.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Aún no has agregado ningún mioma. Usa el diagrama y el formulario de arriba.</p>';
+        tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted);text-align:center;">Sin miomas registrados todavía.</td></tr>';
         return;
       }
-      list.innerHTML = fibroids.map(function(f, i) {
-        const dims = (f.dimL && f.dimAP && f.dimT)
-          ? f.dimL + " × " + f.dimAP + " × " + f.dimT + " mm (Vol: " + f.vol + " cm³)"
-          : "Sin medidas registradas";
-        return '<div class="fibroid-item">' +
-          '<div>' +
-            '<div><span class="fibroid-badge">FIGO ' + f.figo + '</span><strong>Mioma #' + (i + 1) + ' - ' + f.location + '</strong></div>' +
-            '<div style="font-size:0.85rem;color:#334155;margin-top:4px;">' + dims + '</div>' +
-            '<div style="font-size:0.8rem;color:#64748b;">' + f.echotexture + ' • Doppler: ' + f.doppler + '</div>' +
-          '</div>' +
-          '<button type="button" class="btn btn-danger" onclick="removeFibroid(' + f.id + ')">Eliminar</button>' +
-        '</div>';
-      }).join("");
+      tbody.innerHTML = fibroids.map((f, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>FIGO ${f.figo}</strong></td>
+          <td>${f.loc}</td>
+          <td>${f.measures}</td>
+          <td>${f.vol}</td>
+          <td>${f.vasc}</td>
+          <td>${f.note}</td>
+          <td class="no-print"><button class="btn btn-danger" onclick="removeFibroid(${i})">Eliminar</button></td>
+        </tr>
+      `).join('');
     }
 
-    function generateReport() {
-      const clinic = document.getElementById("clinicName").value.trim();
-      const sub = document.getElementById("clinicSubtitle").value.trim();
-      const patient = document.getElementById("patientName").value.trim();
-      const date = document.getElementById("studyDate").value;
-
-      const lines = [];
-      if (clinic) lines.push(clinic.toUpperCase());
-      if (sub) lines.push(sub);
-      lines.push("REPORTE DE MIOMAS UTERINOS (CLASIFICACIÓN FIGO)");
-      if (patient) lines.push("Paciente: " + patient);
-      if (date) lines.push("Fecha: " + date);
-      if (uterusVolumeText) lines.push("Útero: " + uterusVolumeText);
-      lines.push("--------------------------------------------------");
-
-      if (!fibroids.length) {
-        lines.push("Sin miomas agregados.");
-      } else {
-        lines.push("Total de lesiones identificadas: " + fibroids.length);
-        lines.push("");
-        fibroids.forEach(function(f, i) {
-          const dims = (f.dimL && f.dimAP && f.dimT)
-            ? f.dimL + " x " + f.dimAP + " x " + f.dimT + " mm (Vol: " + f.vol + " cm³)"
-            : "Medidas no especificadas";
-          lines.push((i + 1) + ". Mioma FIGO " + f.figo + " | Localización: " + f.location);
-          lines.push("   - Dimensiones: " + dims);
-          lines.push("   - Características: " + f.echotexture + ". Vascularidad Doppler: " + f.doppler + ".");
-        });
-      }
-      document.getElementById("reportOutput").value = lines.join("\n");
-    }
-
-    function printLetterhead() {
-      const clinic = document.getElementById("clinicName").value.trim() || "REPORTE DE ULTRASONIDO GINECOLÓGICO";
-      const sub = document.getElementById("clinicSubtitle").value.trim() || "Clasificación FIGO de Miomas Uterinos";
-      const patient = document.getElementById("patientName").value.trim() || "No especificado";
-      const date = document.getElementById("studyDate").value || "";
-
-      document.getElementById("printClinicName").textContent = clinic;
-      document.getElementById("printClinicSubtitle").textContent = sub;
-      document.getElementById("printSignature").textContent = clinic;
-      document.getElementById("printMeta").innerHTML =
-        '<div><strong>Paciente:</strong> ' + patient + '</div>' +
-        '<div><strong>Fecha:</strong> ' + date + '</div>' +
-        '<div style="grid-column:1 / -1;"><strong>Útero:</strong> ' + (uterusVolumeText || "Sin dimensiones registradas") + '</div>';
-
-      let bodyHtml = "";
-      if (!fibroids.length) {
-        bodyHtml = "<p>No se registraron miomas en el presente reporte.</p>";
-      } else {
-        bodyHtml = '<p><strong>Total de miomas identificados:</strong> ' + fibroids.length + '</p>' +
-          '<table class="print-table"><thead><tr><th>#</th><th>FIGO</th><th>Localización</th><th>Dimensiones / Volumen</th><th>Ecoestructura y Doppler</th></tr></thead><tbody>' +
-          fibroids.map(function(f, i) {
-            const dText = (f.dimL && f.dimAP && f.dimT)
-              ? f.dimL + " × " + f.dimAP + " × " + f.dimT + " mm<br><small>Vol: " + f.vol + " cm³</small>"
-              : "N/E";
-            return '<tr><td>' + (i + 1) + '</td><td><strong>FIGO ' + f.figo + '</strong></td><td>' + f.location + '</td><td>' + dText + '</td><td>' + f.echotexture + '<br><small>Doppler: ' + f.doppler + '</small></td></tr>';
-          }).join("") +
-          '</tbody></table>';
-      }
-      document.getElementById("printBody").innerHTML = bodyHtml;
-      window.print();
-    }
-
-    function copyReport() {
-      const text = document.getElementById("reportOutput").value;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function() {
-          showToast("Reporte copiado al portapapeles");
-        }).catch(function() {
-          fallbackCopy();
-        });
-      } else {
-        fallbackCopy();
-      }
-    }
-
-    function fallbackCopy() {
-      const el = document.getElementById("reportOutput");
-      el.select();
-      document.execCommand("copy");
-      showToast("Reporte copiado");
+    function clearAll() {
+      fibroids = [];
+      document.getElementById('patName').value = '';
+      document.getElementById('patAge').value = '';
+      document.getElementById('uterusSize').value = '';
+      document.getElementById('conclusion').value = '';
+      renderTable();
     }
 
     function shareWhatsApp() {
-      const text = encodeURIComponent(document.getElementById("reportOutput").value);
-      window.open("https://wa.me/?text=" + text, "_blank");
+      const clinic = document.getElementById('displayClinic').textContent;
+      const pat = document.getElementById('patName').value || 'Paciente';
+      const age = document.getElementById('patAge').value ? `${document.getElementById('patAge').value} años` : '';
+      const date = document.getElementById('studyDate').value;
+      const uterus = document.getElementById('uterusSize').value;
+      let text = `*${clinic} — Reporte FIGO Miomas*
+Paciente: ${pat} ${age}
+Fecha: ${date}
+`;
+      if (uterus) text += `Útero: ${uterus} cm
+`;
+      text += `
+*Miomas registrados (${fibroids.length}):*
+`;
+      fibroids.forEach((f, i) => {
+        text += `${i + 1}. FIGO ${f.figo} | ${f.loc} | ${f.measures} mm (${f.vol} cm³) | ${f.vasc}
+`;
+      });
+      const conc = document.getElementById('conclusion').value.trim();
+      if (conc) text += `
+Conclusión: ${conc}`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
     }
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(function() { t.classList.remove("show"); }, 2600);
+    function toggleSettings() {
+      const el = document.getElementById('settingsCard');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
     }
 
-    // Eventos táctiles y de clic en el diagrama SVG y botones rápidos
-    document.querySelectorAll(".fibroid-node").forEach(function(node) {
-      node.addEventListener("click", function() {
-        selectFigo(this.getAttribute("data-figo"));
-      });
+    function saveSettings() {
+      const clinic = document.getElementById('cfgClinic').value.trim();
+      const doctor = document.getElementById('cfgDoctor').value.trim();
+      if (clinic) localStorage.setItem('figo_clinic', clinic);
+      if (doctor) localStorage.setItem('figo_doctor', doctor);
+      const fileInput = document.getElementById('cfgLogoFile');
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          localStorage.setItem('figo_logo', e.target.result);
+          applySettings();
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        applySettings();
+      }
+      toggleSettings();
+    }
+
+    function applySettings() {
+      const clinic = localStorage.getItem('figo_clinic');
+      const doctor = localStorage.getItem('figo_doctor');
+      const logo = localStorage.getItem('figo_logo');
+      if (clinic) {
+        document.getElementById('displayClinic').textContent = clinic;
+        document.getElementById('cfgClinic').value = clinic;
+      }
+      if (doctor) {
+        document.getElementById('displayDoctor').textContent = doctor;
+        document.getElementById('cfgDoctor').value = doctor;
+      }
+      if (logo) document.getElementById('clinicLogo').src = logo;
+    }
+
+    // PWA Service Worker & Update Detection
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.version && data.version !== APP_VERSION) {
+          document.getElementById('updateText').textContent = `Nueva versión disponible: v${data.version} (actual: v${APP_VERSION})`;
+          document.getElementById('updateBanner').classList.add('show');
+        }
+      }).catch(() => {});
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtn').style.display = 'inline-flex';
     });
-    document.querySelectorAll(".quick-btn").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        selectFigo(this.getAttribute("data-figo"));
-      });
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBtn').style.display = 'none';
     });
 
-    // Arranque inicial
-    document.getElementById("versionLabel").textContent = "v" + APP_VERSION;
-    document.getElementById("studyDate").value = new Date().toISOString().split("T")[0];
-    loadProfile();
-    selectFigo("4");
-    renderList();
-    generateReport();
+    renderFigoButtons();
+    applySettings();
   </script>
 </body>
 </html>
