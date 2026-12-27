@@ -1,4 +1,4 @@
 {
-  "version": "2.0.0",
-  "notes": "Versión inicial PWA con logo personalizable, cálculo de volumen uterino automático, hoja membretada PDF y soporte offline."
+  "version": "2.0.1",
+  "notes": "Corrección de error de sintaxis que bloqueaba la selección táctil en el diagrama SVG y el botón de agregar mioma en teléfonos."
 }
