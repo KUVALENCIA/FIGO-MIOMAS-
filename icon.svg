@@ -11,15 +11,10 @@
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <circle cx="256" cy="256" r="185" fill="none" stroke="url(#accent)" stroke-width="10" opacity="0.35"/>
-  <!-- Stylized uterus contour -->
   <path d="M168 156 C168 118, 344 118, 344 156 C344 218, 294 264, 286 330 L286 392 C286 404, 226 404, 226 392 L226 330 C218 264, 168 218, 168 156 Z" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Fallopian tubes -->
   <path d="M168 156 C128 150, 108 168, 96 196" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
   <path d="M344 156 C384 150, 404 168, 416 196" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-  <!-- Endometrial cavity -->
   <path d="M210 176 L302 176 L256 268 Z" fill="#38bdf8" opacity="0.28" stroke="#38bdf8" stroke-width="8" stroke-linejoin="round"/>
-  <!-- Fibroid marker -->
   <circle cx="294" cy="214" r="24" fill="#f43f5e" stroke="#ffffff" stroke-width="6"/>
-  <!-- Badge -->
   <text x="256" y="458" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" fill="#38bdf8" text-anchor="middle" letter-spacing="4">FIGO</text>
 </svg>

@@ -1,6 +1,6 @@
 {
-  "version": "2.0.3",
+  "version": "2.0.4",
   "buildDate": "2026-12-27",
   "appName": "FIGO Miomas App",
-  "notes": "Paquete completo PWA para GitHub Pages con clasificacion FIGO 0-8, mapeo multiple, calculo de volumen, reporte imprimible y deteccion automatica de actualizaciones."
+  "notes": "Correccion de seleccion interactiva de miomas en el esquema SVG FIGO (0-8 y 2-5) y selector de observaciones rapidas combinado con campo de texto libre."
 }

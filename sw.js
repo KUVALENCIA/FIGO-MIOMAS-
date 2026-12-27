@@ -1,4 +1,4 @@
-const CACHE_NAME = 'figo-miomas-v2.0.3';
+const CACHE_NAME = 'figo-miomas-v2.0.4';
 const ASSETS = [
   './',
   './index.html',
