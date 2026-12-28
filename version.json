@@ -1,6 +1,6 @@
 {
-  "version": "2.0.5",
+  "version": "2.0.6",
   "buildDate": "2026-12-27",
   "appName": "FIGO Miomas App",
-  "notes": "Reordenamiento del dashboard: el Esquema Anatomico FIGO interactivo ahora aparece antes de la zona del Selector FIGO (0-8)."
+  "notes": "Actualizacion en Datos de la Paciente y Estudio: dimensiones uterinas en milimetros (D1, D2, D3) con calculo automatico del volumen uterino en cm3."
 }
