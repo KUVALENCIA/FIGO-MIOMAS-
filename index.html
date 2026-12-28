@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FIGO Miomas App — v2.0.6</title>
+  <title>FIGO Miomas App — v2.0.7</title>
   <meta name="theme-color" content="#0ea5e9" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -191,7 +191,7 @@
   <div class="container">
     <div id="updateBanner" class="update-banner no-print">
       <span id="updateText">Hay una nueva versión disponible.</span>
-      <button class="btn btn-outline" style="background:#fff;color:#0284c7;border:none;" onclick="location.reload(true)">Actualizar ahora</button>
+      <button id="updateBtn" class="btn btn-outline" style="background:#fff;color:#0284c7;border:none;" onclick="forceAppUpdate()">Actualizar ahora</button>
     </div>
 
     <header>
@@ -203,7 +203,7 @@
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span class="badge">v2.0.6</span>
+        <span class="badge">v2.0.7</span>
         <button id="installBtn" class="btn btn-primary no-print" style="display:none;">Instalar App</button>
         <button class="btn btn-outline no-print" onclick="toggleSettings()">Configurar Clínica</button>
       </div>
@@ -437,7 +437,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '2.0.6';
+    const APP_VERSION = '2.0.7';
     const FIGO_TYPES = [
       { code: '0', desc: 'Tipo 0 (Submucoso): Pediculado completamente intracavitario.' },
       { code: '1', desc: 'Tipo 1 (Submucoso): < 50% intramural.' },
@@ -638,10 +638,35 @@
       if (logo) document.getElementById('clinicLogo').src = logo;
     }
 
+    // Actualizacion forzada: limpia caches, desregistra SW y recarga con cache-busting
+    async function forceAppUpdate() {
+      const btn = document.getElementById('updateBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Actualizando...';
+      }
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+      } catch (e) {
+        console.warn('Error al limpiar cache:', e);
+      }
+      window.location.replace(window.location.pathname + '?v=' + Date.now());
+    }
+
     // PWA Service Worker & Update Detection
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=' + APP_VERSION).then(reg => {
+        reg.update();
+      }).catch(() => {});
     }
+
     fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(r => r.json())
       .then(data => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'figo-miomas-v2.0.6';
+const CACHE_NAME = 'figo-miomas-v2.0.7';
 const ASSETS = [
   './',
   './index.html',
@@ -22,13 +22,34 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
-  if (event.request.url.includes('version.json')) {
+  const url = event.request.url;
+  // Network-first para version.json y paginas HTML (siempre obtiene la ultima version si hay internet)
+  if (
+    url.includes('version.json') ||
+    event.request.mode === 'navigate' ||
+    url.endsWith('.html') ||
+    url.endsWith('/')
+  ) {
     event.respondWith(
-      fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request))
+      fetch(event.request, { cache: 'no-store' })
+        .then((response) => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return response;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
     );
     return;
   }
+
+  // Cache-first para recursos estaticos (icon.svg, manifest.json)
   event.respondWith(
     caches.match(event.request).then((cached) => {
       return cached || fetch(event.request).then((response) => {

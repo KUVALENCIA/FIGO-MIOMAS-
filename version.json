@@ -1,6 +1,6 @@
 {
-  "version": "2.0.6",
+  "version": "2.0.7",
   "buildDate": "2026-12-27",
   "appName": "FIGO Miomas App",
-  "notes": "Actualizacion en Datos de la Paciente y Estudio: dimensiones uterinas en milimetros (D1, D2, D3) con calculo automatico del volumen uterino en cm3."
+  "notes": "Correccion del sistema de actualizacion PWA: el boton 'Actualizar ahora' ahora limpia la cache del navegador, desregistra el Service Worker antiguo y recarga la version mas reciente. Estrategia network-first para index.html."
 }
