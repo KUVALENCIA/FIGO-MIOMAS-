@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FIGO Miomas App — v2.0.4</title>
+  <title>FIGO Miomas App — v2.0.5</title>
   <meta name="theme-color" content="#0ea5e9" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -195,7 +195,7 @@
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span class="badge">v2.0.4</span>
+        <span class="badge">v2.0.5</span>
         <button id="installBtn" class="btn btn-primary no-print" style="display:none;">Instalar App</button>
         <button class="btn btn-outline no-print" onclick="toggleSettings()">Configurar Clínica</button>
       </div>
@@ -243,73 +243,6 @@
     </div>
 
     <div class="grid">
-      <div class="card no-print">
-        <h2>Selector FIGO (0–8)</h2>
-        <div class="figo-grid" id="figoButtons"></div>
-        <div class="figo-desc" id="figoDesc">Selecciona un tipo FIGO para ver su definición anatómica.</div>
-
-        <div class="form-row">
-          <div>
-            <label>Localización</label>
-            <select id="myoLoc">
-              <option>Pared anterior</option>
-              <option>Pared posterior</option>
-              <option>Fúndico</option>
-              <option>Lateral derecho</option>
-              <option>Lateral izquierdo</option>
-              <option>Istmo / Cérvix</option>
-              <option>Intraligamentario</option>
-            </select>
-          </div>
-          <div>
-            <label>Vascularidad (Doppler)</label>
-            <select id="myoVasc">
-              <option>Periférica leve</option>
-              <option>Periférica moderada</option>
-              <option>Periférica marcada</option>
-              <option>Central / Mixta</option>
-              <option>Avascular</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row">
-          <div>
-            <label>D1 (mm)</label>
-            <input type="number" id="d1" placeholder="Ej. 32" />
-          </div>
-          <div>
-            <label>D2 (mm)</label>
-            <input type="number" id="d2" placeholder="Ej. 28" />
-          </div>
-          <div>
-            <label>D3 (mm)</label>
-            <input type="number" id="d3" placeholder="Ej. 25" />
-          </div>
-        </div>
-
-        <div style="margin-bottom:10px;">
-          <label>Observaciones del mioma (selección rápida)</label>
-          <select id="myoNoteSelect">
-            <option value="">-- Seleccionar observación frecuente (opcional) --</option>
-            <option value="Sin datos de degeneración">Sin datos de degeneración</option>
-            <option value="Degeneración hialina">Degeneración hialina</option>
-            <option value="Degeneración quística">Degeneración quística</option>
-            <option value="Calcificaciones periféricas / centrales">Calcificaciones periféricas / centrales</option>
-            <option value="Deforma la cavidad endometrial">Deforma la cavidad endometrial</option>
-            <option value="Desplaza la línea endometrial">Desplaza la línea endometrial</option>
-            <option value="Bordes bien definidos, ecotextura homogénea">Bordes bien definidos, ecotextura homogénea</option>
-            <option value="Ecotextura heterogénea">Ecotextura heterogénea</option>
-            <option value="Sombra acústica posterior">Sombra acústica posterior</option>
-            <option value="Posible degeneración roja / necrosis">Posible degeneración roja / necrosis</option>
-          </select>
-        </div>
-        <div style="margin-bottom:12px;">
-          <label>Observaciones adicionales (texto libre)</label>
-          <input type="text" id="myoNote" placeholder="Escribe detalles extra si lo deseas..." />
-        </div>
-        <button class="btn btn-primary" onclick="addFibroid()" style="width:100%;">+ Agregar mioma al mapa</button>
-      </div>
-
       <div class="card">
         <h2>
           <span>Esquema Anatómico FIGO</span>
@@ -377,6 +310,73 @@
           Clasificación PALM-COEIN (FIGO 2011 / 2018): 0–2 submucosos, 3–4 intramurales, 5–7 subserosos, 2–5 híbridos, 8 otros (cervical, parasitario, ligamento ancho).
         </p>
       </div>
+
+      <div class="card no-print">
+        <h2>Selector FIGO (0–8)</h2>
+        <div class="figo-grid" id="figoButtons"></div>
+        <div class="figo-desc" id="figoDesc">Selecciona un tipo FIGO para ver su definición anatómica.</div>
+
+        <div class="form-row">
+          <div>
+            <label>Localización</label>
+            <select id="myoLoc">
+              <option>Pared anterior</option>
+              <option>Pared posterior</option>
+              <option>Fúndico</option>
+              <option>Lateral derecho</option>
+              <option>Lateral izquierdo</option>
+              <option>Istmo / Cérvix</option>
+              <option>Intraligamentario</option>
+            </select>
+          </div>
+          <div>
+            <label>Vascularidad (Doppler)</label>
+            <select id="myoVasc">
+              <option>Periférica leve</option>
+              <option>Periférica moderada</option>
+              <option>Periférica marcada</option>
+              <option>Central / Mixta</option>
+              <option>Avascular</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>D1 (mm)</label>
+            <input type="number" id="d1" placeholder="Ej. 32" />
+          </div>
+          <div>
+            <label>D2 (mm)</label>
+            <input type="number" id="d2" placeholder="Ej. 28" />
+          </div>
+          <div>
+            <label>D3 (mm)</label>
+            <input type="number" id="d3" placeholder="Ej. 25" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label>Observaciones del mioma (selección rápida)</label>
+          <select id="myoNoteSelect">
+            <option value="">-- Seleccionar observación frecuente (opcional) --</option>
+            <option value="Sin datos de degeneración">Sin datos de degeneración</option>
+            <option value="Degeneración hialina">Degeneración hialina</option>
+            <option value="Degeneración quística">Degeneración quística</option>
+            <option value="Calcificaciones periféricas / centrales">Calcificaciones periféricas / centrales</option>
+            <option value="Deforma la cavidad endometrial">Deforma la cavidad endometrial</option>
+            <option value="Desplaza la línea endometrial">Desplaza la línea endometrial</option>
+            <option value="Bordes bien definidos, ecotextura homogénea">Bordes bien definidos, ecotextura homogénea</option>
+            <option value="Ecotextura heterogénea">Ecotextura heterogénea</option>
+            <option value="Sombra acústica posterior">Sombra acústica posterior</option>
+            <option value="Posible degeneración roja / necrosis">Posible degeneración roja / necrosis</option>
+          </select>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label>Observaciones adicionales (texto libre)</label>
+          <input type="text" id="myoNote" placeholder="Escribe detalles extra si lo deseas..." />
+        </div>
+        <button class="btn btn-primary" onclick="addFibroid()" style="width:100%;">+ Agregar mioma al mapa</button>
+      </div>
     </div>
 
     <div class="card">
@@ -415,7 +415,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '2.0.4';
+    const APP_VERSION = '2.0.5';
     const FIGO_TYPES = [
       { code: '0', desc: 'Tipo 0 (Submucoso): Pediculado completamente intracavitario.' },
       { code: '1', desc: 'Tipo 1 (Submucoso): < 50% intramural.' },
@@ -542,22 +542,14 @@
       const age = document.getElementById('patAge').value ? `${document.getElementById('patAge').value} años` : '';
       const date = document.getElementById('studyDate').value;
       const uterus = document.getElementById('uterusSize').value;
-      let text = `*${clinic} — Reporte FIGO Miomas*
-Paciente: ${pat} ${age}
-Fecha: ${date}
-`;
-      if (uterus) text += `Útero: ${uterus} cm
-`;
-      text += `
-*Miomas registrados (${fibroids.length}):*
-`;
+      let text = `*${clinic} — Reporte FIGO Miomas*\nPaciente: ${pat} ${age}\nFecha: ${date}\n`;
+      if (uterus) text += `Útero: ${uterus} cm\n`;
+      text += `\n*Miomas registrados (${fibroids.length}):*\n`;
       fibroids.forEach((f, i) => {
-        text += `${i + 1}. FIGO ${f.figo} | ${f.loc} | ${f.measures} mm (${f.vol} cm³) | ${f.vasc} | Obs: ${f.note}
-`;
+        text += `${i + 1}. FIGO ${f.figo} | ${f.loc} | ${f.measures} mm (${f.vol} cm³) | ${f.vasc} | Obs: ${f.note}\n`;
       });
       const conc = document.getElementById('conclusion').value.trim();
-      if (conc) text += `
-Conclusión: ${conc}`;
+      if (conc) text += `\nConclusión: ${conc}`;
       window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
     }
 

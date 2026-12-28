@@ -1,6 +1,6 @@
 {
-  "version": "2.0.4",
+  "version": "2.0.5",
   "buildDate": "2026-12-27",
   "appName": "FIGO Miomas App",
-  "notes": "Correccion de seleccion interactiva de miomas en el esquema SVG FIGO (0-8 y 2-5) y selector de observaciones rapidas combinado con campo de texto libre."
+  "notes": "Reordenamiento del dashboard: el Esquema Anatomico FIGO interactivo ahora aparece antes de la zona del Selector FIGO (0-8)."
 }
